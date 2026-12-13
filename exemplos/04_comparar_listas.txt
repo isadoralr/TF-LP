@@ -1,0 +1,4 @@
+let somaDois = \l : [Int] -> head l + head (tail l) in
+let a = 1 : 9 : [] :: [Int] in
+let b = 5 : 5 : [] :: [Int] in
+somaDois a == somaDois b

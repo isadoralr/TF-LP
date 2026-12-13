@@ -1,0 +1,4 @@
+let dobro = \x : Int -> x * 2 in
+let aplica3 = \f : (Int -> Int) -> \l : [Int] ->
+    f (head l) : f (head (tail l)) : f (head (tail (tail l))) : [] :: [Int] in
+aplica3 dobro (1 : 2 : 3 : [] :: [Int])

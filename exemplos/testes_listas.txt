@@ -1,0 +1,47 @@
+
+-- 1. Listas vazias tipadas e tipos aninhados
+
+[] :: [Int]
+[] :: [Bool]
+[] :: [[Int]]
+[] :: [[Bool]]
+
+-- 2. Construcao com ':' (associatividade a direita e expressoes nos elementos)
+
+1 : [] :: [Int]
+1 : 2 : 3 : [] :: [Int]
+10 : 20 : 30 : 40 : [] :: [Int]
+1 + 1 : 2 * 3 : (4 + 6) : [] :: [Int]
+(1 : 2 : [] :: [Int]) : (3 : 4 : [] :: [Int]) : [] :: [[Int]]
+
+-- 3. Operacoes head, tail e isEmpty (casos simples e compostos)
+
+head (1 : 2 : 3 : [] :: [Int])
+head (10 + 5 : 20 : [] :: [Int])
+tail (1 : 2 : 3 : [] :: [Int])
+tail (42 : [] :: [Int])
+head (tail (1 : 2 : 3 : [] :: [Int]))
+tail (tail (1 : 2 : 3 : [] :: [Int]))
+head (head ((7 : 8 : [] :: [Int]) : (9 : [] :: [Int]) : [] :: [[Int]]))
+isEmpty ([] :: [Int])
+isEmpty ([] :: [Bool])
+isEmpty (1 : [] :: [Int])
+isEmpty (1 : 2 : 3 : [] :: [Int])
+isEmpty (tail (99 : [] :: [Int]))
+isEmpty (tail (1 : 2 : [] :: [Int]))
+
+-- 4. Precedencia e combinacao com aritmetica
+
+head (5 : 6 : [] :: [Int]) + 10
+20 + head (5 : 6 : [] :: [Int])
+head (3 : 4 : [] :: [Int]) * 2 + head (tail (3 : 4 : [] :: [Int]))
+(head (2 : 3 : [] :: [Int]) + 1) : (head (tail (2 : 3 : [] :: [Int])) * 2) : [] :: [Int]
+
+-- 5. Integracao com funcoes lambda (abstracao e aplicacao)
+
+(\x : [Int] -> head x) (10 : 20 : 30 : [] :: [Int])
+(\xs : [Int] -> tail xs) (1 : 2 : 3 : [] :: [Int])
+(\xs : [Int] -> isEmpty xs) ([] :: [Int])
+(\xs : [Int] -> isEmpty xs) (5 : [] :: [Int])
+(\xs : [Int] -> head xs + 100) (7 : 8 : [] :: [Int])
+(\f : ([Int] -> Int) -> f (4 : 9 : [] :: [Int])) (\xs : [Int] -> head (tail xs))

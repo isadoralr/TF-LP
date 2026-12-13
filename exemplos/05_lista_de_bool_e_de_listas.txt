@@ -1,0 +1,3 @@
+let respostas = (2 == 2) : (3 == 2) : [] :: [Bool] in
+let matriz = (1 : 2 : [] :: [Int]) : (3 : 4 : [] :: [Int]) : [] :: [[Int]] in
+if head respostas then head (head (tail matriz)) else 0
